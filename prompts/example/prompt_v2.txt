@@ -1,0 +1,26 @@
+positive:1girl is walking through street,
+raincoat, yellow umbrella
+negative:text, watermark
+width:768
+height:1024
+ipadapter_weight:0.8
+ipadapter_start_at:0.0
+ipadapter_end_at:0.9
+ksampler_steps:30
+ksampler_cfg:7.5
+ksampler_denoise:0.85
+ksampler_seed:42
+facedetailer_steps:25
+facedetailer_cfg:6.0
+facedetailer_denoise:0.4
+facedetailer_feather:10
+-----------------
+positive:museum, people are looking paintings, abstract
+negative:text, watermark, blurry
+width:1024
+height:768
+ksampler_steps:25
+ksampler_cfg:8.0
+----
+positive:battle ground of space ships
+negative:text, watermark
