@@ -2,7 +2,7 @@
 
 import folder_paths
 
-FOLDER_NAME = "promptpack_prompts"
+FOLDER_NAME = "promptfileloader_prompts"
 
 
 def add_folder_path_and_extensions(folder_name, full_folder_paths, extensions):

@@ -1,15 +1,15 @@
 [project]
-name = "comfyui-inspire-prompt-pack"
-description = "Standalone prompt-from-file loader nodes for ComfyUI with v2 extended fields (Latent size, IPAdapter, KSampler, FaceDetailer). Extracted from ComfyUI-Inspire-Pack."
+name = "comfyui-prompt-file-loader"
+description = "Standalone prompt-from-file loader nodes for ComfyUI with v2 extended fields (Latent size, IPAdapter, KSampler, FaceDetailer)."
 version = "1.0.0"
 license = { file = "LICENSE" }
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/user/ComfyUI-Inspire-Prompt-Pack"
+Repository = "https://github.com/user/ComfyUI-Prompt-File-Loader"
 
 # Used by Comfy Registry https://comfyregistry.org
 [tool.comfy]
 PublisherId = ""
-DisplayName = "ComfyUI Inspire Prompt Pack"
+DisplayName = "ComfyUI Prompt File Loader"
 Icon = ""

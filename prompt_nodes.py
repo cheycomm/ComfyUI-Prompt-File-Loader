@@ -1,4 +1,4 @@
-"""ComfyUI nodes for the Inspire Prompt Pack.
+"""ComfyUI nodes for the Prompt File Loader.
 
 Provides v1 loaders (compatible with original Inspire Pack file format),
 v2 loaders (with extended fields), plus Zip/Unzip/Bind utility nodes.
@@ -155,7 +155,7 @@ class LoadPromptsFromDir:
     RETURN_NAMES = ("zipped_prompt", "count", "remaining_count")
     OUTPUT_IS_LIST = (True, False, False)
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     @staticmethod
     def IS_CHANGED(prompt_dir, reload=False, load_cap=0, start_index=-1):
@@ -176,11 +176,11 @@ class LoadPromptsFromDir:
                         prompts.append(parsed)
                     else:
                         logging.warning(
-                            f"[Prompt Pack] LoadPromptsFromDir: invalid prompt format in '{fp}'"
+                            f"[Prompt File Loader] LoadPromptsFromDir: invalid prompt format in '{fp}'"
                         )
             except Exception as e:
                 logging.error(
-                    f"[Prompt Pack] LoadPromptsFromDir: error processing '{fp}': {e}"
+                    f"[Prompt File Loader] LoadPromptsFromDir: error processing '{fp}': {e}"
                 )
 
         prompts, total, remaining = _slice_prompts(prompts, start_index, load_cap)
@@ -217,7 +217,7 @@ class LoadPromptsFromFile:
     RETURN_NAMES = ("zipped_prompt", "count", "remaining_count")
     OUTPUT_IS_LIST = (True, False, False)
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     @staticmethod
     def IS_CHANGED(prompt_file, text_data_opt=None, reload=False, load_cap=0, start_index=-1):
@@ -236,9 +236,9 @@ class LoadPromptsFromFile:
     def doit(prompt_file, text_data_opt=None, reload=False, load_cap=0, start_index=-1):
         resolved = _resolve_prompt_file(prompt_file)
         if resolved:
-            logging.info(f"[Prompt Pack] LoadPromptsFromFile: found '{prompt_file}'")
+            logging.info(f"[Prompt File Loader] LoadPromptsFromFile: found '{prompt_file}'")
         else:
-            logging.warning(f"[Prompt Pack] LoadPromptsFromFile: not found '{prompt_file}'")
+            logging.warning(f"[Prompt File Loader] LoadPromptsFromFile: not found '{prompt_file}'")
 
         prompts = []
         try:
@@ -253,11 +253,11 @@ class LoadPromptsFromFile:
                     prompts.append(parsed)
                 else:
                     logging.warning(
-                        f"[Prompt Pack] LoadPromptsFromFile: invalid prompt in '{prompt_file}'"
+                        f"[Prompt File Loader] LoadPromptsFromFile: invalid prompt in '{prompt_file}'"
                     )
         except Exception as e:
             logging.error(
-                f"[Prompt Pack] LoadPromptsFromFile: error processing '{prompt_file}': {e}"
+                f"[Prompt File Loader] LoadPromptsFromFile: error processing '{prompt_file}': {e}"
             )
 
         prompts, total, remaining = _slice_prompts(prompts, start_index, load_cap)
@@ -280,7 +280,7 @@ class LoadSinglePromptFromFile:
     RETURN_TYPES = ("ZIPPED_PROMPT",)
     OUTPUT_IS_LIST = (True,)
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     @staticmethod
     def doit(prompt_file, index, text_data_opt=None):
@@ -302,11 +302,11 @@ class LoadSinglePromptFromFile:
                 prompts.append(parsed)
             else:
                 logging.warning(
-                    f"[Prompt Pack] LoadSinglePromptFromFile: invalid format in '{prompt_file}'"
+                    f"[Prompt File Loader] LoadSinglePromptFromFile: invalid format in '{prompt_file}'"
                 )
         except Exception as e:
             logging.error(
-                f"[Prompt Pack] LoadSinglePromptFromFile: error processing '{prompt_file}': {e}"
+                f"[Prompt File Loader] LoadSinglePromptFromFile: error processing '{prompt_file}': {e}"
             )
         return (prompts,)
 
@@ -463,7 +463,7 @@ class LoadPromptsFromDirV2:
     RETURN_NAMES = _V2_RETURN_NAMES
     OUTPUT_IS_LIST = _V2_OUTPUT_IS_LIST
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     @staticmethod
     def IS_CHANGED(prompt_dir, reload=False, load_cap=0, start_index=-1, **kwargs):
@@ -484,11 +484,11 @@ class LoadPromptsFromDirV2:
                             parsed_all.append(p)
                         else:
                             logging.warning(
-                                f"[Prompt Pack] LoadPromptsFromDirV2: invalid block in '{fp}'"
+                                f"[Prompt File Loader] LoadPromptsFromDirV2: invalid block in '{fp}'"
                             )
             except Exception as e:
                 logging.error(
-                    f"[Prompt Pack] LoadPromptsFromDirV2: error processing '{fp}': {e}"
+                    f"[Prompt File Loader] LoadPromptsFromDirV2: error processing '{fp}': {e}"
                 )
 
         parsed_all, total, remaining = _slice_prompts(parsed_all, start_index, load_cap)
@@ -526,7 +526,7 @@ class LoadPromptsFromFileV2:
     RETURN_NAMES = _V2_RETURN_NAMES
     OUTPUT_IS_LIST = _V2_OUTPUT_IS_LIST
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     @staticmethod
     def IS_CHANGED(prompt_file, text_data_opt=None, reload=False, load_cap=0, start_index=-1, **kwargs):
@@ -546,9 +546,9 @@ class LoadPromptsFromFileV2:
         defaults = _build_defaults_dict(**kwargs)
         resolved = _resolve_prompt_file(prompt_file)
         if resolved:
-            logging.info(f"[Prompt Pack] LoadPromptsFromFileV2: found '{prompt_file}'")
+            logging.info(f"[Prompt File Loader] LoadPromptsFromFileV2: found '{prompt_file}'")
         else:
-            logging.warning(f"[Prompt Pack] LoadPromptsFromFileV2: not found '{prompt_file}'")
+            logging.warning(f"[Prompt File Loader] LoadPromptsFromFileV2: not found '{prompt_file}'")
 
         parsed_all = []
         try:
@@ -563,11 +563,11 @@ class LoadPromptsFromFileV2:
                     parsed_all.append(p)
                 else:
                     logging.warning(
-                        f"[Prompt Pack] LoadPromptsFromFileV2: invalid block in '{prompt_file}'"
+                        f"[Prompt File Loader] LoadPromptsFromFileV2: invalid block in '{prompt_file}'"
                     )
         except Exception as e:
             logging.error(
-                f"[Prompt Pack] LoadPromptsFromFileV2: error processing '{prompt_file}': {e}"
+                f"[Prompt File Loader] LoadPromptsFromFileV2: error processing '{prompt_file}': {e}"
             )
 
         parsed_all, total, remaining = _slice_prompts(parsed_all, start_index, load_cap)
@@ -594,7 +594,7 @@ class LoadSinglePromptFromFileV2:
     RETURN_NAMES = _V2_SINGLE_RETURN_NAMES
     OUTPUT_IS_LIST = _V2_SINGLE_OUTPUT_IS_LIST
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     @staticmethod
     def doit(prompt_file, index, text_data_opt=None, **kwargs):
@@ -617,11 +617,11 @@ class LoadSinglePromptFromFileV2:
                 parsed_all.append(p)
             else:
                 logging.warning(
-                    f"[Prompt Pack] LoadSinglePromptFromFileV2: invalid format in '{prompt_file}'"
+                    f"[Prompt File Loader] LoadSinglePromptFromFileV2: invalid format in '{prompt_file}'"
                 )
         except Exception as e:
             logging.error(
-                f"[Prompt Pack] LoadSinglePromptFromFileV2: error processing '{prompt_file}': {e}"
+                f"[Prompt File Loader] LoadSinglePromptFromFileV2: error processing '{prompt_file}': {e}"
             )
 
         zipped, fields = _v2_unpack(parsed_all)
@@ -640,7 +640,7 @@ class UnzipPrompt:
     RETURN_TYPES = ("STRING", "STRING", "STRING")
     RETURN_NAMES = ("positive", "negative", "name")
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     def doit(self, zipped_prompt):
         return zipped_prompt
@@ -661,7 +661,7 @@ class ZipPrompt:
 
     RETURN_TYPES = ("ZIPPED_PROMPT",)
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     def doit(self, positive, negative, name_opt=""):
         return ((positive, negative, name_opt),)
@@ -684,7 +684,7 @@ class BindImageListPromptList:
     RETURN_NAMES = ("image", "positive", "negative", "prompt_label")
     OUTPUT_IS_LIST = (True, True, True, True)
     FUNCTION = "doit"
-    CATEGORY = "PromptPack/Prompt"
+    CATEGORY = "PromptFileLoader/Prompt"
 
     def doit(self, images, zipped_prompts, default_positive, default_negative):
         positives = []
@@ -729,15 +729,15 @@ NODE_CLASS_MAPPINGS = {
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     # v1
-    "LoadPromptsFromDir //PromptPack": "Load Prompts From Dir (Prompt Pack)",
-    "LoadPromptsFromFile //PromptPack": "Load Prompts From File (Prompt Pack)",
-    "LoadSinglePromptFromFile //PromptPack": "Load Single Prompt From File (Prompt Pack)",
+    "LoadPromptsFromDir //PromptPack": "Load Prompts From Dir (Prompt File Loader)",
+    "LoadPromptsFromFile //PromptPack": "Load Prompts From File (Prompt File Loader)",
+    "LoadSinglePromptFromFile //PromptPack": "Load Single Prompt From File (Prompt File Loader)",
     # v2
     "LoadPromptsFromDirV2 //PromptPack": "Load Prompts From Dir (Prompt Pack v2)",
     "LoadPromptsFromFileV2 //PromptPack": "Load Prompts From File (Prompt Pack v2)",
     "LoadSinglePromptFromFileV2 //PromptPack": "Load Single Prompt From File (Prompt Pack v2)",
     # utilities
-    "UnzipPrompt //PromptPack": "Unzip Prompt (Prompt Pack)",
-    "ZipPrompt //PromptPack": "Zip Prompt (Prompt Pack)",
-    "BindImageListPromptList //PromptPack": "Bind [ImageList, PromptList] (Prompt Pack)",
+    "UnzipPrompt //PromptPack": "Unzip Prompt (Prompt File Loader)",
+    "ZipPrompt //PromptPack": "Zip Prompt (Prompt File Loader)",
+    "BindImageListPromptList //PromptPack": "Bind [ImageList, PromptList] (Prompt File Loader)",
 }

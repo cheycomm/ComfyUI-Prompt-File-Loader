@@ -1,8 +1,8 @@
 """
-@author: Dr.Lt.Data (original Inspire Pack), extracted as standalone Prompt Pack
-@title: Inspire Prompt Pack
-@nickname: Prompt Pack
-@description: Standalone prompt-from-file loader nodes extracted from ComfyUI-Inspire-Pack,
+@author: Dr.Lt.Data (original Inspire Pack), extracted as standalone Prompt File Loader
+@title: Prompt File Loader
+@nickname: Prompt File Loader
+@description: Standalone prompt-from-file loader nodes for ComfyUI,
               with v2 extended fields (Latent size, IPAdapter, KSampler, FaceDetailer).
 """
 
@@ -16,6 +16,6 @@ from .prompt_nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS  # noq
 _prompts_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prompts")
 add_folder_path_and_extensions(FOLDER_NAME, [_prompts_dir], {".txt"})
 
-logging.info("[Prompt Pack] ComfyUI-Inspire-Prompt-Pack loaded")
+logging.info("[Prompt File Loader] ComfyUI-Prompt-File-Loader loaded")
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]

@@ -1,6 +1,6 @@
-# ComfyUI-Inspire-Prompt-Pack
+# ComfyUI-Prompt-File-Loader
 
-A standalone, minimal ComfyUI custom-nodes extension for loading prompts from text files. Extracted from [ComfyUI-Inspire-Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack) with new **v2 extended fields** for per-prompt Latent size, IPAdapter, KSampler, and FaceDetailer parameters.
+A standalone, minimal ComfyUI custom-nodes extension for loading prompts from text files. Features **v2 extended fields** for per-prompt Latent size, IPAdapter, KSampler, and FaceDetailer parameters.
 
 ## Features
 
@@ -19,30 +19,30 @@ A standalone, minimal ComfyUI custom-nodes extension for loading prompts from te
 Copy or clone this folder into your `ComfyUI/custom_nodes/` directory:
 
 ```
-ComfyUI/custom_nodes/ComfyUI-Inspire-Prompt-Pack/
+ComfyUI/custom_nodes/ComfyUI-Prompt-File-Loader/
 ```
 
 No additional `pip install` is required (no dependencies beyond ComfyUI itself).
 
 ## Nodes
 
-All nodes appear under the **PromptPack/Prompt** category in ComfyUI.
+All nodes appear under the **PromptFileLoader/Prompt** category in ComfyUI.
 
 ### v1 Loaders (original format)
 
 | Node | Description |
 |------|-------------|
-| **Load Prompts From Dir (Prompt Pack)** | Loads all `.txt` files from a directory |
-| **Load Prompts From File (Prompt Pack)** | Loads prompts from a single `.txt` file |
-| **Load Single Prompt From File (Prompt Pack)** | Loads one prompt by index |
+| **Load Prompts From Dir (Prompt File Loader)** | Loads all `.txt` files from a directory |
+| **Load Prompts From File (Prompt File Loader)** | Loads prompts from a single `.txt` file |
+| **Load Single Prompt From File (Prompt File Loader)** | Loads one prompt by index |
 
 ### v2 Loaders (extended fields)
 
 | Node | Description |
 |------|-------------|
-| **Load Prompts From Dir (Prompt Pack v2)** | Like v1, plus outputs for all extended fields |
-| **Load Prompts From File (Prompt Pack v2)** | Like v1, plus outputs for all extended fields |
-| **Load Single Prompt From File (Prompt Pack v2)** | Like v1, plus outputs for all extended fields |
+| **Load Prompts From Dir (Prompt File Loader v2)** | Like v1, plus outputs for all extended fields |
+| **Load Prompts From File (Prompt File Loader v2)** | Like v1, plus outputs for all extended fields |
+| **Load Single Prompt From File (Prompt File Loader v2)** | Like v1, plus outputs for all extended fields |
 
 v2 nodes provide individual output slots for each extended field as aligned lists. Any field omitted from a prompt block uses a configurable default (set via the node's advanced widgets).
 
@@ -50,9 +50,9 @@ v2 nodes provide individual output slots for each extended field as aligned list
 
 | Node | Description |
 |------|-------------|
-| **Unzip Prompt (Prompt Pack)** | Split `ZIPPED_PROMPT` into `positive`, `negative`, `name` |
-| **Zip Prompt (Prompt Pack)** | Combine `positive`, `negative`, `name` into `ZIPPED_PROMPT` |
-| **Bind [ImageList, PromptList] (Prompt Pack)** | Pair an image list with a prompt list |
+| **Unzip Prompt (Prompt File Loader)** | Split `ZIPPED_PROMPT` into `positive`, `negative`, `name` |
+| **Zip Prompt (Prompt File Loader)** | Combine `positive`, `negative`, `name` into `ZIPPED_PROMPT` |
+| **Bind [ImageList, PromptList] (Prompt File Loader)** | Pair an image list with a prompt list |
 
 ## Prompt File Format
 
@@ -133,7 +133,7 @@ negative:text, watermark
 By default, prompt files are loaded from the `prompts/` directory inside this extension. You can register additional directories by adding `promptpack_prompts` to your `extra_model_paths.yaml`:
 
 ```yaml
-promptpack_prompts:
+promptfileloader_prompts:
   base_path: /path/to/your/prompts
 ```
 

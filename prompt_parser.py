@@ -142,7 +142,7 @@ def parse_v2_block(block_text, default_name="", defaults=None):
                 result[field] = typ(raw[field])
             except (ValueError, TypeError):
                 logging.warning(
-                    f"[Prompt Pack] Could not convert '{field}' value "
+                    f"[Prompt File Loader] Could not convert '{field}' value "
                     f"'{raw[field]}' to {typ.__name__}, using default {default_val}"
                 )
                 result[field] = default_val
